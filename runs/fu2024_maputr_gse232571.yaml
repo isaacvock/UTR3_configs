@@ -1,0 +1,115 @@
+# Fu et al. 2024 MapUTR SubSeries 1 (Nature Communications, PMID 38637555)
+# GEO: GSE232571 / BioProject: PRJNA972741 (65 PE150 runs across C1Sp1..3, C2Sp1..4, C3Sp1
+# in Pre-transfection DNA, HEK293 RNA, and HeLa RNA).
+#
+# CRITICAL PROTOCOL PHYSICS (see README.md Section 2.2):
+# 1. Read 1 (150 nt) = 15-nt UMI + 14-nt RT primer + 6-nt REC2 + 15-nt Subpool-R + 100-nt 3' UTR
+#    (antisense `-` to reference); Read 2 (150 nt) = 150-nt 3' UTR (sense `+` to reference).
+# 2. Ref and Alt contigs differ by 1 SNV at position ~82:
+#    - Keep `min_mapq: 1` (rejects exact 0-mismatch ties while retaining unique 0-mismatch
+#      SNV winners whose 1-mismatch runner-up lowers Bowtie2 MAPQ below 10).
+#    - Keep `max_edit_distance: 0` (enforces NM(R1) + NM(R2) == 0 so sequencing errors
+#      cannot cross-map between Ref and Alt alleles).
+# 3. Seven HeLa NovaSeq runs in GSE232571 co-sequenced two subpools in one lane; downstream
+#    CPM normalization MUST be computed within each subpool prefix (`C1Sp1__*`, etc.) separately!
+schema_version: 2
+
+created_from:
+  recipe: oligo_amplicon
+  version: 1
+
+project:
+  name: transcriptml_3utr_mpras
+  run_name: fu2024_maputr_gse232571
+
+assay: generic
+preprocessing:
+  input_stage: raw
+
+samples: config/samples/fu2024_maputr_gse232571.tsv
+reference: config/references/fu2024_maputr_gse232571_oligos.yaml
+results_dir: results/fu2024_maputr_gse232571
+
+modules:
+  fastq_qc:
+    enabled: true
+
+  # Extracts the 15-nt 5' UMI and strips the 35-nt (14 RT + 6 REC2 + 15 Subpool-R)
+  # constant leader from Read 1 in a single streaming pass.
+  umi_extraction:
+    enabled: true
+    method: regex
+    read1:
+      pattern: "^(?P<umi_1>[ACGTN]{15})(?P<discard_1>[ACGTN]{35})"
+      location: 5prime
+      role: biological
+    read2:
+      pattern: ""
+      location: 5prime
+      role: biological
+
+  trimming:
+    enabled: true
+    tool: fastp
+    adapters:
+      mode: auto
+      read1:
+      read2:
+
+  alignment:
+    enabled: true
+    tool: bowtie2
+    params:
+      align:
+        sensitivity: "--very-sensitive"
+        max_insert_size: 250
+        no_mixed: true
+        no_discordant: true
+
+  mark_duplicates:
+    enabled: false
+
+  bam_filter:
+    enabled: false
+
+  umi_deduplication:
+    enabled: false
+
+  bam_qc:
+    enabled: true
+
+  oligo_counts:
+    enabled: true
+    mode: contig
+    # R1 primes from the 3' RT/Subpool-R end (antisense `-`), R2 primes from 5' (sense `+`).
+    # If your FASTA is reverse-complemented or spot-check shows unstranded orientation, adjust here.
+    strand_mode: reverse
+    min_mapq: 1
+    max_edit_distance: 0
+    min_aligned_length: 80
+    min_fragment_length: 140
+    max_fragment_length: 180
+    umi:
+      enabled: true
+      method: directional
+      edit_distance: 1
+      qname_regex: "_(?P<umi>[ACGTN]+)$"
+      drop_n: true
+
+  coverage:
+    enabled: false
+    strand_mode: none
+
+  multiqc:
+    enabled: true
+
+resources:
+  sra_tools: {threads: 8, mem_mb: 16000, runtime_min: 360}
+  fastqc: {threads: 2, mem_mb: 8000, runtime_min: 180}
+  umi_tools_extract: {threads: 2, mem_mb: 8000, runtime_min: 360}
+  fastp: {threads: 8, mem_mb: 8000, runtime_min: 240}
+  bowtie2_index: {threads: 8, mem_mb: 16000, runtime_min: 120}
+  bowtie2: {threads: 16, mem_mb: 32000, runtime_min: 360}
+  samtools_qc: {threads: 2, mem_mb: 8000, runtime_min: 180}
+  oligo_counts: {threads: 2, mem_mb: 16000, runtime_min: 360}
+  multiqc: {threads: 2, mem_mb: 8000, runtime_min: 180}

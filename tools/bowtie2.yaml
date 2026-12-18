@@ -1,0 +1,21 @@
+# Bowtie2 index and alignment policy. SnakeVerse supplies the index/FASTA,
+# reads, paired/single layout, threads, output stream, and samtools sorting.
+# Run-specific overrides (e.g. --norc for single-end sense amplicons, or
+# no_mixed/no_discordant/max_insert_size for paired-end libraries) are set
+# directly in each run file under modules.alignment.params / modules.alignment.extra.
+# Docs: https://bowtie-bio.sourceforge.net/bowtie2/manual.shtml
+tool: bowtie2
+version: "2.5"
+
+params:
+  index:
+    large_index: false
+  align:
+    sensitivity: "--very-sensitive"
+    max_insert_size: 1000
+    no_mixed: false
+    no_discordant: false
+
+extra:
+  index: ""
+  align: ""

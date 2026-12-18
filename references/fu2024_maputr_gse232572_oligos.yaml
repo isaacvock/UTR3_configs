@@ -1,0 +1,19 @@
+# Fu et al. 2024 MapUTR SubSeries 2 (GSE232572 / PRJNA972740: COSMIC cancer driver
+# somatic 3' UTR mutations C4Sp1..3 in HeLa).
+# Pre-run setup: strip the 18-nt 5' and 18-nt 3' subpool cloning flanks from
+# `GSE232572_C4Sp*.fasta.gz` and prefix headers with `<Subpool>__<oligo_id>` into
+# `data/references/fu2024_gse232572_subpools_164nt.fa`; see README.md Section 2.2.
+reference:
+  name: fu2024_maputr_gse232572_oligos
+  fasta: data/references/fu2024_gse232572_subpools_164nt.fa
+  gtf: ""
+  chrom_sizes: ""
+  blacklist: ""
+  tss_bed: ""
+  indexes:
+    bowtie2: ""
+    star: ""
+    bwa_mem2: ""
+    hisat3n: ""
+  effective_genome_size:
+  macs3_genome_size:

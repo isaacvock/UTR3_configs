@@ -1,0 +1,9 @@
+# MultiQC report behavior.
+# Docs: https://docs.seqera.io/multiqc/
+tool: multiqc
+version: "1.25"
+
+params:
+  force: true
+
+extra: ""

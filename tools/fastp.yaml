@@ -1,0 +1,15 @@
+# fastp trimming and filtering options. Adapter policy belongs in the run file
+# under modules.trimming.adapters.
+# Docs: https://github.com/OpenGene/fastp
+tool: fastp
+version: "0.23"
+
+params:
+  qualified_quality_phred: 20
+  length_required: 20
+  unqualified_percent_limit: 40
+  cut_front: false
+  cut_tail: false
+  cut_right: false
+
+extra: ""

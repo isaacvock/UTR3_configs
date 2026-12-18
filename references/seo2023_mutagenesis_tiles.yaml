@@ -1,0 +1,17 @@
+# Seo et al. 2023 secondary mutagenesis MPRA (Cell, PMID 37413987, Zenodo 6696870)
+# Designed mutagenesis tile+barcode reference FASTA built from Cell Supplementary
+# Table mutagenesis sequences; see README.md Section 2.4.
+reference:
+  name: seo2023_mutagenesis_tiles
+  fasta: data/references/seo2023_mutagenesis_tiles.fa
+  gtf: ""
+  chrom_sizes: ""
+  blacklist: ""
+  tss_bed: ""
+  indexes:
+    bowtie2: ""
+    star: ""
+    bwa_mem2: ""
+    hisat3n: ""
+  effective_genome_size:
+  macs3_genome_size:

@@ -1,0 +1,84 @@
+# Seo et al. 2023 (Cell, PMID 37413987) — Secondary Viral Element Mutagenesis MPRA
+# Zenodo DOI: 10.5281/zenodo.6696870 (7 `.fq.gz` libraries: `mut_plasmid`, `mut_DNA1..3`, `mut_RNA1..3`).
+# Note: sets `max_edit_distance: 0` because targeted mutagenesis variants differ by 1-2 nt!
+schema_version: 2
+
+created_from:
+  recipe: oligo_amplicon
+  version: 1
+
+project:
+  name: transcriptml_3utr_mpras
+  run_name: seo2023_mutagenesis
+
+assay: generic
+preprocessing:
+  input_stage: raw
+
+samples: config/samples/seo2023_mutagenesis.tsv
+reference: config/references/seo2023_mutagenesis_tiles.yaml
+results_dir: results/seo2023_mutagenesis
+
+modules:
+  fastq_qc:
+    enabled: true
+
+  umi_extraction:
+    enabled: false
+
+  trimming:
+    enabled: true
+    tool: fastp
+    adapters:
+      mode: auto
+      read1:
+      read2:
+
+  alignment:
+    enabled: true
+    tool: bowtie2
+    params:
+      align:
+        sensitivity: "--very-sensitive"
+
+  mark_duplicates:
+    enabled: false
+
+  bam_filter:
+    enabled: false
+
+  umi_deduplication:
+    enabled: false
+
+  bam_qc:
+    enabled: true
+
+  oligo_counts:
+    enabled: true
+    mode: contig
+    strand_mode: unstranded
+    # Keep min_mapq: 1 + max_edit_distance: 0 so single-nucleotide mutagenesis variants
+    # are assigned strictly without MAPQ>=10 dropout.
+    min_mapq: 1
+    max_edit_distance: 0
+    min_aligned_length: 130
+    min_fragment_length:
+    max_fragment_length:
+    umi:
+      enabled: false
+
+  coverage:
+    enabled: false
+    strand_mode: none
+
+  multiqc:
+    enabled: true
+
+resources:
+  fastqc: {threads: 2, mem_mb: 8000, runtime_min: 120}
+  fastp: {threads: 8, mem_mb: 8000, runtime_min: 180}
+  bowtie2_index: {threads: 8, mem_mb: 16000, runtime_min: 120}
+  bowtie2: {threads: 16, mem_mb: 24000, runtime_min: 240}
+  samtools_qc: {threads: 2, mem_mb: 8000, runtime_min: 120}
+  oligo_counts: {threads: 2, mem_mb: 16000, runtime_min: 240}
+  multiqc: {threads: 2, mem_mb: 8000, runtime_min: 120}

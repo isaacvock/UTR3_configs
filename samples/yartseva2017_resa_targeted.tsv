@@ -1,0 +1,16 @@
+# Yartseva et al. 2017 (Nature Methods, PMID 28024160) — Targeted RESA (434 Maternal 3' UTRs)
+# BioProject PRJNA345638 / SRA Study SRP090954 (9 paired-end HiSeq 2000 runs).
+# Note: The 2 companion Ago2 RESA-CLIP runs from SRP090954 are included as commented lines below
+# (SRR4375299 = Ago2_IP, SRR4375300 = Ago2_input) in case physical footprint counts are desired.
+sample_id	unit_id	fastq_1	fastq_2	sra_id	sra_layout
+Needle_input_r2	AG00580_1			SRR4375093	paired
+WT_64c_pA_B1	AG01060_1			SRR4375094	paired
+WT_64c_pA_B2	AG01061_1			SRR4375176	paired
+WT_8h_pA_B1	AG01068_1			SRR4375304	paired
+WT_8h_pA_B2	AG01069_1			SRR4375305	paired
+WT_8h_pA_B3	AG01070_1			SRR4375306	paired
+WT_8h_L430_pA_B1	AG01065_1			SRR4375301	paired
+WT_8h_L430_pA_B2	AG01066_1			SRR4375302	paired
+WT_8h_L430_pA_B3	AG01067_1			SRR4375303	paired
+# RESA_CLIP_Ago2_IP	AG01630_1			SRR4375299	paired
+# RESA_CLIP_Ago2_input	AG01631_1			SRR4375300	paired

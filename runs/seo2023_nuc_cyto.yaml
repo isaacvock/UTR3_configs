@@ -1,0 +1,91 @@
+# Seo et al. 2023 (Cell, PMID 37413987) — Pan-Viral 3' UTR MPRA: Nuclear/Cytoplasmic Fractionation
+# Zenodo DOI: 10.5281/zenodo.7773943 (16 paired-end libraries = 32 `*_1.fq.gz` / `*_2.fq.gz` files:
+# `D1..D4` [plasmid DNA], `WC1..WC4` [Whole-Cell RNA], `N1..N4` [Nuclear RNA], `C1..C4` [Cytoplasmic RNA]).
+#
+# Reprocessing this Zenodo record recovers the full 30,367-tile Nuclear/Cytoplasmic subcellular
+# localization readout (`log2(Cyto / Nuc)`) that is absent from `Jen2Seo/vertVirusMPRA`!
+schema_version: 2
+
+created_from:
+  recipe: oligo_amplicon
+  version: 1
+
+project:
+  name: transcriptml_3utr_mpras
+  run_name: seo2023_nuc_cyto
+
+assay: generic
+preprocessing:
+  input_stage: raw
+
+samples: config/samples/seo2023_nuc_cyto.tsv
+reference: config/references/seo2023_viral_tiles.yaml
+results_dir: results/seo2023_nuc_cyto
+
+modules:
+  fastq_qc:
+    enabled: true
+
+  umi_extraction:
+    enabled: false
+
+  trimming:
+    enabled: true
+    tool: fastp
+    adapters:
+      mode: auto
+      read1:
+      read2:
+
+  alignment:
+    enabled: true
+    tool: bowtie2
+    params:
+      align:
+        sensitivity: "--very-sensitive-local"
+        max_insert_size: 300
+        no_mixed: true
+        no_discordant: true
+
+  mark_duplicates:
+    enabled: false
+
+  bam_filter:
+    enabled: false
+
+  umi_deduplication:
+    enabled: false
+
+  bam_qc:
+    enabled: true
+
+  # Jointly evaluates paired mates on `bam/raw/{sample}.bam`, automatically rejecting
+  # cross-contig PCR chimeras (`Tile A + Barcode B`) where R1 and R2 map to different
+  # `tile+barcode` contigs (`rejected_chimeric_or_unpaired`).
+  oligo_counts:
+    enabled: true
+    mode: contig
+    strand_mode: unstranded
+    min_mapq: 20
+    max_edit_distance: 2
+    min_aligned_length: 80
+    min_fragment_length: 130
+    max_fragment_length: 250
+    umi:
+      enabled: false
+
+  coverage:
+    enabled: false
+    strand_mode: none
+
+  multiqc:
+    enabled: true
+
+resources:
+  fastqc: {threads: 2, mem_mb: 8000, runtime_min: 120}
+  fastp: {threads: 8, mem_mb: 8000, runtime_min: 180}
+  bowtie2_index: {threads: 8, mem_mb: 24000, runtime_min: 180}
+  bowtie2: {threads: 16, mem_mb: 32000, runtime_min: 240}
+  samtools_qc: {threads: 2, mem_mb: 8000, runtime_min: 120}
+  oligo_counts: {threads: 2, mem_mb: 16000, runtime_min: 240}
+  multiqc: {threads: 2, mem_mb: 8000, runtime_min: 120}

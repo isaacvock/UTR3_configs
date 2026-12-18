@@ -1,0 +1,91 @@
+# Seo et al. 2023 (Cell, PMID 37413987) — Pan-Viral 3' UTR MPRA: RNA Stability Screen
+# Zenodo DOI: 10.5281/zenodo.6777910 (9 pre-merged / single-file `.fq.gz` libraries:
+# `plasmid`, `DNA_rep1..4`, `RNA_rep1..4`).
+#
+# PRE-RUN CHECK (see README.md Section 2.4):
+# Download the 9 `.fq.gz` files into `data/fastq/seo2023_rna_stability/` and verify MD5s.
+# Inspect `zcat DNA_rep1.fq.gz | head -n 8`:
+# - If pre-merged / single-end full-length amplicon reads (>= 145 nt), run as-is.
+# - If interleaved paired-end (`/1` and `/2` alternating records), de-interleave into
+#   `*_1.fq.gz` and `*_2.fq.gz` (`reformat.sh`) and populate `fastq_2` (mirroring `seo2023_nuc_cyto.yaml`).
+schema_version: 2
+
+created_from:
+  recipe: oligo_amplicon
+  version: 1
+
+project:
+  name: transcriptml_3utr_mpras
+  run_name: seo2023_rna_stability
+
+assay: generic
+preprocessing:
+  input_stage: raw
+
+samples: config/samples/seo2023_rna_stability.tsv
+reference: config/references/seo2023_viral_tiles.yaml
+results_dir: results/seo2023_rna_stability
+
+modules:
+  fastq_qc:
+    enabled: true
+
+  umi_extraction:
+    enabled: false
+
+  trimming:
+    enabled: true
+    tool: fastp
+    adapters:
+      mode: auto
+      read1:
+      read2:
+
+  alignment:
+    enabled: true
+    tool: bowtie2
+    params:
+      align:
+        sensitivity: "--very-sensitive-local"
+
+  mark_duplicates:
+    enabled: false
+
+  bam_filter:
+    enabled: false
+
+  umi_deduplication:
+    enabled: false
+
+  bam_qc:
+    enabled: true
+
+  # Mirrors authors' `process_cigars.mod.py` (`M >= 145`, `DI <= 1`) so any PCR
+  # template-switching chimera (`Tile A + Barcode B`) fails aligned-length / NM checks!
+  oligo_counts:
+    enabled: true
+    mode: contig
+    strand_mode: unstranded
+    min_mapq: 20
+    max_edit_distance: 2
+    min_aligned_length: 145
+    min_fragment_length:
+    max_fragment_length:
+    umi:
+      enabled: false
+
+  coverage:
+    enabled: false
+    strand_mode: none
+
+  multiqc:
+    enabled: true
+
+resources:
+  fastqc: {threads: 2, mem_mb: 8000, runtime_min: 120}
+  fastp: {threads: 8, mem_mb: 8000, runtime_min: 180}
+  bowtie2_index: {threads: 8, mem_mb: 24000, runtime_min: 180}
+  bowtie2: {threads: 16, mem_mb: 32000, runtime_min: 240}
+  samtools_qc: {threads: 2, mem_mb: 8000, runtime_min: 120}
+  oligo_counts: {threads: 2, mem_mb: 16000, runtime_min: 240}
+  multiqc: {threads: 2, mem_mb: 8000, runtime_min: 120}

@@ -1,0 +1,19 @@
+# Fu et al. 2024 MapUTR SubSeries 1 (GSE232571 / PRJNA972741: gnomAD rare 3' UTR
+# variants C1Sp1..3, C2Sp1..4 + known motif activity controls C3Sp1).
+# Pre-run setup: strip the 18-nt 5' and 18-nt 3' subpool cloning flanks from
+# `GSE232571_C*Sp*.fasta.gz` and prefix headers with `<Subpool>__<oligo_id>` into
+# `data/references/fu2024_gse232571_subpools_164nt.fa`; see README.md Section 2.2.
+reference:
+  name: fu2024_maputr_gse232571_oligos
+  fasta: data/references/fu2024_gse232571_subpools_164nt.fa
+  gtf: ""
+  chrom_sizes: ""
+  blacklist: ""
+  tss_bed: ""
+  indexes:
+    bowtie2: ""
+    star: ""
+    bwa_mem2: ""
+    hisat3n: ""
+  effective_genome_size:
+  macs3_genome_size:

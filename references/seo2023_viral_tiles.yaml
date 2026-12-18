@@ -1,0 +1,20 @@
+# Seo et al. 2023 pan-viral 3' UTR MPRA (Cell, PMID 37413987)
+# 91,101 designed `130-nt viral tile + linker + designed barcode` oligo sequences
+# covering 30,367 tiles (3 barcodes/tile) across 143 vertebrate-infecting viruses.
+# Pre-run setup: gunzip `align codes/library_tiles.fa.gz` from
+# `https://github.com/Jen2Seo/vertVirusMPRA` to `data/references/seo2023_library_tiles.fa`;
+# see README.md Section 2.4.
+reference:
+  name: seo2023_viral_tiles
+  fasta: data/references/seo2023_library_tiles.fa
+  gtf: ""
+  chrom_sizes: ""
+  blacklist: ""
+  tss_bed: ""
+  indexes:
+    bowtie2: ""
+    star: ""
+    bwa_mem2: ""
+    hisat3n: ""
+  effective_genome_size:
+  macs3_genome_size:

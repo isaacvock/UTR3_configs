@@ -1,0 +1,16 @@
+# Cutadapt trimming and filtering options. Adapter sequences belong in the run
+# file under modules.trimming.adapters.
+# Docs: https://cutadapt.readthedocs.io/en/stable/reference.html
+tool: cutadapt
+version: "4"
+
+params:
+  quality_cutoff: "20,20"
+  minimum_length: 20
+  error_rate: 0.1
+  times: 1
+  nextseq_trim:
+
+extra:
+  demultiplex: ""
+  trim: ""

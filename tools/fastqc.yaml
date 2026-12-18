@@ -1,0 +1,9 @@
+# FastQC options.
+# Docs: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/
+tool: fastqc
+version: "0.13"
+
+params:
+  quiet: false
+
+extra: ""

@@ -1,0 +1,20 @@
+# Rabani et al. 2017 UTR-seq (Molecular Cell, PMID 29225039, GSE106677 / PRJNA417597)
+# 90,000 zebrafish 3' UTR 176-nt oligo sequences (33-nt 5' flank + 110-nt variable
+# insert + 33-nt 3' flank) PLUS exogenous spike-in control contigs.
+# Pre-run setup: build `data/references/rabani2017_utrseq_176nt_plus_spikeins.fa`
+# from `GSE106677_sequences.txt.gz` (+ spike-in controls; strip [33:143] to 110 nt
+# after counting when constructing ML tensors); see README.md Section 2.3.
+reference:
+  name: rabani2017_utrseq_oligos
+  fasta: data/references/rabani2017_utrseq_176nt_plus_spikeins.fa
+  gtf: ""
+  chrom_sizes: ""
+  blacklist: ""
+  tss_bed: ""
+  indexes:
+    bowtie2: ""
+    star: ""
+    bwa_mem2: ""
+    hisat3n: ""
+  effective_genome_size:
+  macs3_genome_size:

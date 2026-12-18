@@ -1,0 +1,19 @@
+# Litterman et al. 2019 (Genome Research, PMID 31152051, PMC6581050)
+# 70-nt mouse 3' UTR GCLiPP peak & control oligo reference catalog.
+# Pre-run setup: build `data/references/litterman2019_oligos_70nt.fa` from
+# PMC6581050 Supplemental_Table_1.xlsx (+ control tables / GSE94554 peaks);
+# see README.md Section 2.1.
+reference:
+  name: litterman2019_oligos
+  fasta: data/references/litterman2019_oligos_70nt.fa
+  gtf: ""
+  chrom_sizes: ""
+  blacklist: ""
+  tss_bed: ""
+  indexes:
+    bowtie2: ""
+    star: ""
+    bwa_mem2: ""
+    hisat3n: ""
+  effective_genome_size:
+  macs3_genome_size:

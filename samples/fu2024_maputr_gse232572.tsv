@@ -1,0 +1,22 @@
+# Fu et al. 2024 MapUTR SubSeries 2 (Nature Communications, PMID 38637555)
+# GEO: GSE232572 / BioProject: PRJNA972740 (SRP437828; all 18 PE150 runs across COSMIC C4Sp1..3 in HeLa).
+# NOTE: 3 HeLa runs (*_mixed*) were pooled with another sample during NovaSeq sequencing; normalize CPM per subpool!
+sample_id	unit_id	fastq_1	fastq_2	sra_id	sra_layout
+HeLa_C4Sp1_DNA_rep1__GSM7350584	run1			SRR24575009	paired
+HeLa_C4Sp1_DNA_rep2__GSM7350585	run1			SRR24575008	paired
+HeLa_C4Sp1_DNA_rep3__GSM7350586	run1			SRR24575007	paired
+HeLa_C4Sp2_DNA_rep1__GSM7350587	run1			SRR24575006	paired
+HeLa_C4Sp2_DNA_rep2__GSM7350588	run1			SRR24575005	paired
+HeLa_C4Sp2_DNA_rep3__GSM7350589	run1			SRR24575004	paired
+HeLa_C4Sp3_DNA_rep1__GSM7350590	run1			SRR24575003	paired
+HeLa_C4Sp3_DNA_rep2__GSM7350591	run1			SRR24575002	paired
+HeLa_C4Sp3_DNA_rep3__GSM7350592	run1			SRR24575001	paired
+HeLa_C4Sp1_RNA_rep1__GSM7350593	run1			SRR24575000	paired
+HeLa_C4Sp1_RNA_rep2__GSM7350594	run1			SRR24574999	paired
+HeLa_C4Sp1_RNA_rep3__GSM7350595	run1			SRR24574998	paired
+HeLa_C4Sp2_RNA_rep1_mixed__GSM7350596	run1			SRR24574997	paired
+HeLa_C4Sp2_RNA_rep2__GSM7350597	run1			SRR24574996	paired
+HeLa_C4Sp2_RNA_rep3__GSM7350598	run1			SRR24574995	paired
+HeLa_C4Sp3_RNA_rep1_mixed__GSM7350599	run1			SRR24574994	paired
+HeLa_C4Sp3_RNA_rep2_mixed__GSM7350600	run1			SRR24574993	paired
+HeLa_C4Sp3_RNA_rep3__GSM7350601	run1			SRR24574992	paired

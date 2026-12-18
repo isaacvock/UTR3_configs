@@ -1,0 +1,116 @@
+# Litterman et al. 2019 (Genome Research, PMID 31152051) — Primary Mouse T-Cell fast-UTR MPRA
+# BioProject: PRJNA516474 (SRA Study SRP181610; 6 single-end 50-nt HiSeq 4000 runs)
+# Unlocks all 4 T-cell conditions: Th2 resting, Th2 +PMA/Ionomycin, CD8 resting, CD8 +PMA/Ionomycin.
+#
+# IMPORTANT PRE-RUN CHECKS (see README.md Section 2.1):
+# 1. Spot-check the first 20 reads of SRR8477314 to verify the exact 5' base offset of the
+#    6-nt random hexamer clonal barcode and any preceding constant vector bases:
+#    - If 0 constant bases precede the 6-nt hexamer, keep `method: string`, `pattern: NNNNNN`.
+#    - If k > 0 constant vector bases precede the 6-nt hexamer (followed by m constant bases),
+#      switch to `method: regex` with `pattern: "^(?P<discard_1>[ACGTN]{k})(?P<umi_1>[ACGTN]{6})(?P<discard_2>[ACGTN]{m})"`.
+# 2. Verify SRA `sample_alias` (`Th2_minus` = SRR8477317) vs `experiment_title` against
+#    published PMC6581050 Supplemental_Table_1.xlsx (`steady_state_mRNA`, expect r > 0.98).
+schema_version: 2
+
+created_from:
+  recipe: oligo_amplicon
+  version: 1
+
+project:
+  name: transcriptml_3utr_mpras
+  run_name: litterman2019_tcell_fastutr
+
+assay: generic
+preprocessing:
+  input_stage: raw
+
+samples: config/samples/litterman2019_tcell_fastutr.tsv
+reference: config/references/litterman2019_oligos.yaml
+results_dir: results/litterman2019_tcell_fastutr
+
+modules:
+  fastq_qc:
+    enabled: true
+
+  # Extracts the 6-nt random hexamer clonal barcode into QNAMEs so oligo_counts
+  # simultaneously emits unique clonal barcode counts (construct_counts.tsv) and
+  # raw total read counts (construct_read_counts.tsv).
+  umi_extraction:
+    enabled: true
+    method: string
+    read1:
+      pattern: NNNNNN
+      location: 5prime
+      role: biological
+    read2:
+      pattern: ""
+      location: 5prime
+      role: biological
+
+  # fastp auto-detects any 3' Illumina adapter read-through without 5' sliding-window
+  # cutting (`cut_front: false`), preserving consistent 5' coordinates after hexamer extraction.
+  trimming:
+    enabled: true
+    tool: fastp
+    params:
+      length_required: 25
+    adapters:
+      mode: auto
+      read1:
+      read2:
+
+  alignment:
+    enabled: true
+    tool: bowtie2
+    extra:
+      index: ""
+      align: "--norc"
+
+  mark_duplicates:
+    enabled: false
+
+  bam_filter:
+    enabled: false
+
+  umi_deduplication:
+    enabled: false
+
+  bam_qc:
+    enabled: true
+
+  oligo_counts:
+    enabled: true
+    mode: contig
+    strand_mode: forward
+    # Discards ambiguous ~35-44 nt prefixes shared across overlapping GCLiPP peaks.
+    min_mapq: 10
+    max_edit_distance: 2
+    min_aligned_length: 25
+    min_fragment_length:
+    max_fragment_length:
+    umi:
+      enabled: true
+      # Use exact `unique` grouping for short 6-nt clonal hexamers (4,096 space) so
+      # distinct high-depth clones at Hamming distance 1 are not over-collapsed.
+      method: unique
+      edit_distance: 0
+      qname_regex: "_(?P<umi>[ACGTN]+)$"
+      drop_n: true
+
+  coverage:
+    enabled: false
+    strand_mode: none
+
+  multiqc:
+    enabled: true
+
+resources:
+  sra_tools: {threads: 8, mem_mb: 8000, runtime_min: 240}
+  fastqc: {threads: 2, mem_mb: 8000, runtime_min: 120}
+  umi_tools_extract: {threads: 2, mem_mb: 8000, runtime_min: 240}
+  fastp: {threads: 8, mem_mb: 8000, runtime_min: 240}
+  bowtie2_index: {threads: 8, mem_mb: 16000, runtime_min: 120}
+  bowtie2: {threads: 16, mem_mb: 24000, runtime_min: 240}
+  samtools_qc: {threads: 2, mem_mb: 8000, runtime_min: 120}
+  oligo_counts: {threads: 2, mem_mb: 8000, runtime_min: 240}
+  multiqc: {threads: 2, mem_mb: 8000, runtime_min: 120}

@@ -1,0 +1,16 @@
+# HISAT-3N conversion-aware index construction and alignment settings (used by
+# yartseva2017_resa_bisulfite with modules.alignment.base_change: "C,T").
+# Docs: https://daehwankimlab.github.io/hisat2/hisat-3n/
+tool: hisat3n
+version: "0.0.3"
+
+params:
+  index:
+    repeat_index: false
+  align:
+    no_softclip: true
+    directional_mapping: true
+
+extra:
+  index: ""
+  align: ""

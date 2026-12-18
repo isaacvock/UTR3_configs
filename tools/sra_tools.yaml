@@ -1,0 +1,12 @@
+# fasterq-dump settings for SRA-backed MPRA runs.
+# Docs: https://github.com/ncbi/sra-tools/wiki/HowTo:-fasterq-dump
+tool: sra_tools
+version: "3"
+
+params:
+  fasterq_dump:
+    progress: false
+    include_technical: false
+
+extra:
+  fasterq_dump: ""

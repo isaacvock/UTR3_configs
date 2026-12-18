@@ -1,0 +1,17 @@
+# Litterman et al. 2019 (Genome Research, PMID 31152051) — BioProject PRJNA516474 (SRP181610)
+# All 6 Illumina HiSeq 4000 single-end 50-bp fast-UTR amplicon runs.
+#
+# CRITICAL SRA METADATA AUDIT NOTE:
+# In NCBI SRA PRJNA516474, `sample_alias` / `sample_title` / `library_name` (used below)
+# label SRR8477315=CD8_minus, SRR8477316=CD8_plus, SRR8477317=Th2_minus, SRR8477318=Th2_plus,
+# whereas the free-text `experiment_title` field swaps `plus` and `minus`!
+# After running SnakeVerse, correlate `log2(Th2_minus_cDNA / Th2_gDNA)` vs `log2(Th2_plus_cDNA / Th2_gDNA)`
+# against PMC6581050 `Supplemental_Table_1.xlsx` (`steady_state_mRNA`, published resting Th2 minus PI);
+# whichever correlates at r > 0.98 definitively confirms which SRA field is authoritative!
+sample_id	unit_id	fastq_1	fastq_2	sra_id	sra_layout
+CD8_gDNA	run1			SRR8477313	single
+Th2_gDNA	run1			SRR8477314	single
+CD8_minus_cDNA	run1			SRR8477315	single
+CD8_plus_cDNA	run1			SRR8477316	single
+Th2_minus_cDNA	run1			SRR8477317	single
+Th2_plus_cDNA	run1			SRR8477318	single

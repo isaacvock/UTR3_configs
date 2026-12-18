@@ -1,0 +1,12 @@
+# samtools execution details.
+# Docs: https://www.htslib.org/doc/samtools.html
+tool: samtools
+version: "1.20"
+
+params:
+  sort:
+    memory_per_thread: 2G
+
+extra:
+  sort: ""
+  filter: ""

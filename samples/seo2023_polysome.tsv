@@ -1,0 +1,20 @@
+# Seo et al. 2023 (Cell, PMID 37413987) — Pan-Viral MPRA Polysome Fractionation Screen
+# Zenodo Record 6717932 (https://doi.org/10.5281/zenodo.6717932; 15 `.fq.gz` files across
+# Free, Monosome [Mono], Light Polysome [LP], Medium Polysome [MP], Heavy Polysome [HP]).
+# Pre-run setup: download into `data/fastq/seo2023_polysome/` (see README.md Section 2.4).
+sample_id	unit_id	fastq_1	fastq_2	sra_id	sra_layout
+Free_rep1	rep1	data/fastq/seo2023_polysome/Free_rep1.fq.gz			
+Free_rep2	rep1	data/fastq/seo2023_polysome/Free_rep2.fq.gz			
+Free_rep3	rep1	data/fastq/seo2023_polysome/Free_rep3.fq.gz			
+Mono_rep1	rep1	data/fastq/seo2023_polysome/Mono_rep1.fq.gz			
+Mono_rep2	rep1	data/fastq/seo2023_polysome/Mono_rep2.fq.gz			
+Mono_rep3	rep1	data/fastq/seo2023_polysome/Mono_rep3.fq.gz			
+LP_rep1	rep1	data/fastq/seo2023_polysome/LP_rep1.fq.gz			
+LP_rep2	rep1	data/fastq/seo2023_polysome/LP_rep2.fq.gz			
+LP_rep3	rep1	data/fastq/seo2023_polysome/LP_rep3.fq.gz			
+MP_rep1	rep1	data/fastq/seo2023_polysome/MP_rep1.fq.gz			
+MP_rep2	rep1	data/fastq/seo2023_polysome/MP_rep2.fq.gz			
+MP_rep3	rep1	data/fastq/seo2023_polysome/MP_rep3.fq.gz			
+HP_rep1	rep1	data/fastq/seo2023_polysome/HP_rep1.fq.gz			
+HP_rep2	rep1	data/fastq/seo2023_polysome/HP_rep2.fq.gz			
+HP_rep3	rep1	data/fastq/seo2023_polysome/HP_rep3.fq.gz			

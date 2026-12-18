@@ -1,0 +1,5 @@
+# Active SnakeVerse run pointer for 3' UTR MPRA data curation.
+# Copy this directory's contents into a SnakeVerse deployment's `config/` folder,
+# then switch active runs with:
+#   python config/bin/ngsflow.py activate-run <run-name>
+run_config: config/runs/litterman2019_tcell_fastutr.yaml

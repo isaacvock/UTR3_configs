@@ -1,0 +1,10 @@
+# UMI-tools extraction and deduplication defaults.
+# Docs: https://umi-tools.readthedocs.io/
+tool: umi_tools
+version: "1.1.6"
+
+params: {}
+
+extra:
+  extract: ""
+  dedup: ""

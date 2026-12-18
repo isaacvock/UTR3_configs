@@ -1,0 +1,11 @@
+# Seo et al. 2023 (Cell, PMID 37413987) — Secondary Viral Element Mutagenesis MPRA
+# Zenodo Record 6696870 (https://doi.org/10.5281/zenodo.6696870; 7 `.fq.gz` files).
+# Pre-run setup: download into `data/fastq/seo2023_mutagenesis/` (see README.md Section 2.4).
+sample_id	unit_id	fastq_1	fastq_2	sra_id	sra_layout
+mut_plasmid	rep1	data/fastq/seo2023_mutagenesis/mut_plasmid.fq.gz			
+mut_DNA_rep1	rep1	data/fastq/seo2023_mutagenesis/mut_DNA1.fq.gz			
+mut_DNA_rep2	rep1	data/fastq/seo2023_mutagenesis/mut_DNA2.fq.gz			
+mut_DNA_rep3	rep1	data/fastq/seo2023_mutagenesis/mut_DNA3.fq.gz			
+mut_RNA_rep1	rep1	data/fastq/seo2023_mutagenesis/mut_RNA1.fq.gz			
+mut_RNA_rep2	rep1	data/fastq/seo2023_mutagenesis/mut_RNA2.fq.gz			
+mut_RNA_rep3	rep1	data/fastq/seo2023_mutagenesis/mut_RNA3.fq.gz			

@@ -1,0 +1,16 @@
+# Yartseva et al. 2017 (Nature Methods, PMID 28024160) — RESA-Bisulfite (`Mut` C->U Scanning)
+# BioProject PRJNA345638 / SRA Study SRP090954 (12 paired-end HiSeq 2000 runs = 6 biological
+# samples x 2 technical lanes `.1` and `.2`, merged per `sample_id` at HISAT-3N alignment).
+sample_id	unit_id	fastq_1	fastq_2	sra_id	sra_layout
+Mut_64c_B1	AG01072_1			SRR4375307	paired
+Mut_64c_B1	AG01072_2			SRR4375095	paired
+Mut_64c_B2	AG01073_1			SRR4375096	paired
+Mut_64c_B2	AG01073_2			SRR4375097	paired
+Mut_64c_B3	AG01074_1			SRR4375098	paired
+Mut_64c_B3	AG01074_2			SRR4375099	paired
+Mut_8h_B1	AG01084_1			SRR4375100	paired
+Mut_8h_B1	AG01084_2			SRR4375101	paired
+Mut_8h_B2	AG01085_1			SRR4375102	paired
+Mut_8h_B2	AG01085_2			SRR4375146	paired
+Mut_8h_B3	AG01086_1			SRR4375175	paired
+Mut_8h_B3	AG01086_2			SRR4375197	paired

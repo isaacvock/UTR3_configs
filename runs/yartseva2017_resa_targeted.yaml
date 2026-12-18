@@ -1,0 +1,95 @@
+# Yartseva et al. 2017 (Nature Methods, PMID 28024160) — Targeted RESA (434 Maternal 3' UTRs)
+# BioProject: PRJNA345638 / SRA Study: SRP090954 (9 paired-end HiSeq 2000 runs across Needle
+# pre-injection input, WT 64-cell [~2 hpf], WT 8 hpf, and WT 8 hpf + miR-430 LNA inhibitor).
+#
+# Emits `results/yartseva2017_resa_targeted/counts/oligo_counts/fragment_span_counts.tsv.gz`
+# tabulating exact physical sonicated fragment spans `amplicon:start-end:sense` and
+# `amplicon:start-end:revcomp` (56 <= length <= 129 nt) as discrete ML reporter constructs!
+schema_version: 2
+
+created_from:
+  recipe: oligo_amplicon
+  version: 1
+
+project:
+  name: transcriptml_3utr_mpras
+  run_name: yartseva2017_resa_targeted
+
+assay: generic
+preprocessing:
+  input_stage: raw
+
+samples: config/samples/yartseva2017_resa_targeted.tsv
+reference: config/references/yartseva2017_resa_amplicons.yaml
+results_dir: results/yartseva2017_resa_targeted
+
+modules:
+  fastq_qc:
+    enabled: true
+
+  umi_extraction:
+    enabled: false
+
+  # fastp paired-end overlap adapter detection cleanly strips TruSeq read-through on
+  # short 56-129 nt sonicated fragments.
+  trimming:
+    enabled: true
+    tool: fastp
+    adapters:
+      mode: auto
+      read1:
+      read2:
+
+  alignment:
+    enabled: true
+    tool: bowtie2
+    params:
+      align:
+        sensitivity: "--very-sensitive"
+        max_insert_size: 250
+        no_mixed: true
+        no_discordant: true
+
+  # CRITICAL: keep `mark_duplicates.enabled: false`! RESA lacks UMIs and independent
+  # reporter mRNA molecules frequently share exact sonication endpoints at >100x depth.
+  mark_duplicates:
+    enabled: false
+
+  bam_filter:
+    enabled: false
+
+  umi_deduplication:
+    enabled: false
+
+  bam_qc:
+    enabled: true
+
+  oligo_counts:
+    enabled: true
+    mode: fragment_span
+    # Both `sense` (+) and `revcomp` (-) fragments are blunt-ligated into the GFP 3' UTR!
+    strand_mode: unstranded
+    min_mapq: 10
+    max_edit_distance:
+    min_aligned_length: 25
+    min_fragment_length: 56
+    max_fragment_length: 129
+    umi:
+      enabled: false
+
+  coverage:
+    enabled: false
+    strand_mode: none
+
+  multiqc:
+    enabled: true
+
+resources:
+  sra_tools: {threads: 8, mem_mb: 8000, runtime_min: 240}
+  fastqc: {threads: 2, mem_mb: 8000, runtime_min: 120}
+  fastp: {threads: 8, mem_mb: 8000, runtime_min: 180}
+  bowtie2_index: {threads: 4, mem_mb: 8000, runtime_min: 60}
+  bowtie2: {threads: 16, mem_mb: 16000, runtime_min: 240}
+  samtools_qc: {threads: 2, mem_mb: 8000, runtime_min: 120}
+  oligo_counts: {threads: 2, mem_mb: 16000, runtime_min: 240}
+  multiqc: {threads: 2, mem_mb: 8000, runtime_min: 120}

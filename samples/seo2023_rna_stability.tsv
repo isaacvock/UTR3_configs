@@ -1,0 +1,13 @@
+# Seo et al. 2023 (Cell, PMID 37413987) — Pan-Viral MPRA RNA Stability Screen
+# Zenodo Record 6777910 (https://doi.org/10.5281/zenodo.6777910; 9 `.fq.gz` files).
+# Pre-run setup: download into `data/fastq/seo2023_rna_stability/` (see README.md Section 2.4).
+sample_id	unit_id	fastq_1	fastq_2	sra_id	sra_layout
+plasmid	rep1	data/fastq/seo2023_rna_stability/plasmid.fq.gz			
+DNA_rep1	rep1	data/fastq/seo2023_rna_stability/DNA_rep1.fq.gz			
+DNA_rep2	rep1	data/fastq/seo2023_rna_stability/DNA_rep2.fq.gz			
+DNA_rep3	rep1	data/fastq/seo2023_rna_stability/DNA_rep3.fq.gz			
+DNA_rep4	rep1	data/fastq/seo2023_rna_stability/DNA_rep4.fq.gz			
+RNA_rep1	rep1	data/fastq/seo2023_rna_stability/RNA_rep1.fq.gz			
+RNA_rep2	rep1	data/fastq/seo2023_rna_stability/RNA_rep2.fq.gz			
+RNA_rep3	rep1	data/fastq/seo2023_rna_stability/RNA_rep3.fq.gz			
+RNA_rep4	rep1	data/fastq/seo2023_rna_stability/RNA_rep4.fq.gz			

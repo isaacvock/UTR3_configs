@@ -1,0 +1,20 @@
+# Yartseva et al. 2017 RESA & RESA-bisulfite (Nature Methods, PMID 28024160,
+# PRJNA345638 / SRP090954)
+# 434 maternal zebrafish 3' UTR amplicons (502,728 nt total; header format
+# `<ENSDARG_ID>_<gene_symbol>` matching MTLeeLab/RESA & data.giraldezlab.org).
+# Pre-run setup: export `data/references/yartseva2017_resa_434_utrs.fa`;
+# see README.md Section 2.5.
+reference:
+  name: yartseva2017_resa_amplicons
+  fasta: data/references/yartseva2017_resa_434_utrs.fa
+  gtf: ""
+  chrom_sizes: ""
+  blacklist: ""
+  tss_bed: ""
+  indexes:
+    bowtie2: ""
+    star: ""
+    bwa_mem2: ""
+    hisat3n: ""
+  effective_genome_size:
+  macs3_genome_size:

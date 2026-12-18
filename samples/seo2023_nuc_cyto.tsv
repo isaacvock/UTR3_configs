@@ -1,0 +1,21 @@
+# Seo et al. 2023 (Cell, PMID 37413987) — Pan-Viral MPRA Nuclear/Cytoplasmic Fractionation Screen
+# Zenodo Record 7773943 (https://doi.org/10.5281/zenodo.7773943; 16 paired-end libraries = 32 `.fq.gz` files:
+# `D1..D4` [plasmid DNA], `WC1..WC4` [Whole-Cell RNA], `N1..N4` [Nuclear RNA], `C1..C4` [Cytoplasmic RNA]).
+# Pre-run setup: download into `data/fastq/seo2023_nuc_cyto/` (see README.md Section 2.4).
+sample_id	unit_id	fastq_1	fastq_2	sra_id	sra_layout
+DNA_rep1	rep1	data/fastq/seo2023_nuc_cyto/sample_D1_1.fq.gz	data/fastq/seo2023_nuc_cyto/sample_D1_2.fq.gz		
+DNA_rep2	rep1	data/fastq/seo2023_nuc_cyto/sample_D2_1.fq.gz	data/fastq/seo2023_nuc_cyto/sample_D2_2.fq.gz		
+DNA_rep3	rep1	data/fastq/seo2023_nuc_cyto/sample_D3_1.fq.gz	data/fastq/seo2023_nuc_cyto/sample_D3_2.fq.gz		
+DNA_rep4	rep1	data/fastq/seo2023_nuc_cyto/sample_D4_1.fq.gz	data/fastq/seo2023_nuc_cyto/sample_D4_2.fq.gz		
+WholeCell_rep1	rep1	data/fastq/seo2023_nuc_cyto/sample_WC1_1.fq.gz	data/fastq/seo2023_nuc_cyto/sample_WC1_2.fq.gz		
+WholeCell_rep2	rep1	data/fastq/seo2023_nuc_cyto/sample_WC2_1.fq.gz	data/fastq/seo2023_nuc_cyto/sample_WC2_2.fq.gz		
+WholeCell_rep3	rep1	data/fastq/seo2023_nuc_cyto/sample_WC3_1.fq.gz	data/fastq/seo2023_nuc_cyto/sample_WC3_2.fq.gz		
+WholeCell_rep4	rep1	data/fastq/seo2023_nuc_cyto/sample_WC4_1.fq.gz	data/fastq/seo2023_nuc_cyto/sample_WC4_2.fq.gz		
+Nuclear_rep1	rep1	data/fastq/seo2023_nuc_cyto/sample_N1_1.fq.gz	data/fastq/seo2023_nuc_cyto/sample_N1_2.fq.gz		
+Nuclear_rep2	rep1	data/fastq/seo2023_nuc_cyto/sample_N2_1.fq.gz	data/fastq/seo2023_nuc_cyto/sample_N2_2.fq.gz		
+Nuclear_rep3	rep1	data/fastq/seo2023_nuc_cyto/sample_N3_1.fq.gz	data/fastq/seo2023_nuc_cyto/sample_N3_2.fq.gz		
+Nuclear_rep4	rep1	data/fastq/seo2023_nuc_cyto/sample_N4_1.fq.gz	data/fastq/seo2023_nuc_cyto/sample_N4_2.fq.gz		
+Cytoplasmic_rep1	rep1	data/fastq/seo2023_nuc_cyto/sample_C1_1.fq.gz	data/fastq/seo2023_nuc_cyto/sample_C1_2.fq.gz		
+Cytoplasmic_rep2	rep1	data/fastq/seo2023_nuc_cyto/sample_C2_1.fq.gz	data/fastq/seo2023_nuc_cyto/sample_C2_2.fq.gz		
+Cytoplasmic_rep3	rep1	data/fastq/seo2023_nuc_cyto/sample_C3_1.fq.gz	data/fastq/seo2023_nuc_cyto/sample_C3_2.fq.gz		
+Cytoplasmic_rep4	rep1	data/fastq/seo2023_nuc_cyto/sample_C4_1.fq.gz	data/fastq/seo2023_nuc_cyto/sample_C4_2.fq.gz		
