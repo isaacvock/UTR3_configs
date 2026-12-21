@@ -1,12 +1,13 @@
 # `SnakeVerse` Configuration Suite for 3' UTR MPRA Raw Reprocessing
 
-This directory (`MPRAs/analyses/data_curation/data/configs/`) provides ready-to-validate **`SnakeVerse` (`schema_version: 2`)** configurations covering **all 10 raw-FASTQ runs across the 5 direct-amplicon and fragment-span 3' UTR MPRA studies**:
+This directory (`MPRAs/analyses/data_curation/data/configs/`) provides ready-to-validate **`SnakeVerse` (`schema_version: 2`)** configurations covering **all 11 raw-FASTQ runs across 6 direct-amplicon, degenerate-library, and fragment-span 3' UTR MPRA studies**:
 
 1. **Litterman et al. 2019** (*Genome Research*, PMID `31152051`) — `litterman2019_tcell_fastutr`
 2. **Fu et al. 2024 (`MapUTR`)** (*Nature Communications*, PMID `38637555`) — `fu2024_maputr_gse232571` & `fu2024_maputr_gse232572`
 3. **Rabani et al. 2017 (`UTR-seq`)** (*Molecular Cell*, PMID `29225039`) — `rabani2017_utrseq`
 4. **Seo et al. 2023** (*Cell*, PMID `37413987`) — `seo2023_rna_stability`, `seo2023_polysome`, `seo2023_nuc_cyto`, & `seo2023_mutagenesis`
 5. **Yartseva et al. 2017 (`RESA` & `RESA-bisulfite`)** (*Nature Methods*, PMID `28024160`) — `yartseva2017_resa_targeted` & `yartseva2017_resa_bisulfite`
+6. **Zhu, Gao, Liu et al. 2026 (Chemically Modified mRNA 3' UTR Screen)** (*bioRxiv*, DOI `10.64898/2026.12.15.774430`) — `zhu2026_chemmod_mrna`
 
 For full experimental background and modeling recommendations across all 10 evaluated 3' UTR MPRA studies, see [3UTR_MPRA_Processing_and_SnakeVerse_Feasibility_Report.md](../../../../3UTR_MPRA_Processing_and_SnakeVerse_Feasibility_Report.md).
 
@@ -20,9 +21,9 @@ The structure of `data/configs/` mirrors `SnakeVerse`'s `config/` directory one-
 data/configs/
 ├── README.md
 ├── config.yaml                          # Active run pointer (switched via ngsflow.py activate-run)
-├── runs/                                # 10 complete v2 run configs (oligo_amplicon recipe)
-├── samples/                             # 10 sample sheets with verified SRR IDs & Zenodo paths
-├── references/                          # 7 custom oligo/amplicon FASTA reference configs
+├── runs/                                # 11 complete v2 run configs (oligo_amplicon recipe)
+├── samples/                             # 11 sample sheets with verified SRR IDs, ENA & Zenodo paths
+├── references/                          # 8 custom oligo/amplicon FASTA reference configs
 └── tools/                               # Shared v2 tool configs (bowtie2, hisat3n, umi_tools, ...)
 ```
 
@@ -52,7 +53,7 @@ snakemake --configfile config/config.yaml --use-conda --cores 16 --dry-run
 snakemake --configfile config/config.yaml --use-conda --cores 16
 ```
 
-### Overview of All 10 Configured Runs
+### Overview of All 11 Configured Runs
 
 | Run Name (`activate-run`) | Study | Public Raw Accession | Samples / Runs | Read Layout | Aligner | `oligo_counts` Mode & UMI Policy | Primary Output Matrix (`results/<run>/counts/oligo_counts/`) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -66,6 +67,7 @@ snakemake --configfile config/config.yaml --use-conda --cores 16
 | `seo2023_mutagenesis` | Seo 2023 (Secondary mutagenesis) | Zenodo `10.5281/zenodo.6696870` | 7 `.fq.gz` files | Single `.fq.gz`* | `bowtie2` | `contig`, `min_mapq: 1`, `min_aligned_length: 130`, `max_edit_distance: 0` | `construct_counts.tsv` (mutagenesis oligos) |
 | `yartseva2017_resa_targeted` | Yartseva 2017 (`RESA` WT + L430) | SRA `PRJNA345638` (`SRP090954`) | 9 `SRR` runs (+2 CLIP) | PE (`paired`) | `bowtie2` (concordant) | `fragment_span`, `unstranded`, `56 <= L <= 129`, no UMI | `fragment_span_counts.tsv.gz` + `construct_counts.tsv` |
 | `yartseva2017_resa_bisulfite` | Yartseva 2017 (`RESA-bisulfite`) | SRA `PRJNA345638` (`SRP090954`) | 6 samples (12 `SRR` lanes) | PE (`paired`) | `hisat3n` (`base_change: "C,T"`) | `fragment_span`, `unstranded`, `56 <= L <= 129`, no UMI | `fragment_span_counts.tsv.gz` + `bam/raw/{sample}.bam` |
+| `zhu2026_chemmod_mrna` | Zhu & Gao 2026 (Chem-mod mRNA) | ENA/SRA `PRJNA1447740` (`SRP715583`) | 13 PE150 runs (1 IVT + 12 cell) | PE150 (`paired`) | `bowtie2` (`--fr`) | `contig`, `forward`, 16-nt R2 UMI (`directional`), `min_mapq: 10`, `max_edit_distance: 5` | `construct_counts.tsv` (UMI molecules) + `construct_read_counts.tsv` |
 
 *\*See Section 2.4 for the mandatory 10-second header check on single-file Zenodo `.fq.gz` downloads (`6777910`, `6717932`, `6696870`).*
 
@@ -202,3 +204,33 @@ fasterq-dump SRR8477314 --split-files -X 100 -O /tmp/sra_check && ls -lh /tmp/sr
   1. **Discrete Paired-End Physical Fragments (`mode: fragment_span`, `56 <= L <= 129`):** Because sonicated 3' UTR fragments are blunt-ligated between TruSeq adaptors prior to GFP 3' UTR overlap-extension PCR, fragments clone in **both `sense` (`+`) and `revcomp` (`-`) orientations**, and independent reporter mRNA molecules frequently share identical sonication endpoints (`mark_duplicates.enabled: false`!). `SnakeVerse` emits `fragment_span_counts.tsv.gz` with exact physical constructs (`ENSDARG..._gene:start-end:sense` and `:revcomp`), avoiding 1-nt sliding-window autocorrelation artifacts.
   2. **Single-Pass Unstranded `HISAT-3N` for `RESA-bisulfite`:** In `runs/yartseva2017_resa_bisulfite.yaml`, `modules.alignment` uses `tool: hisat3n` with `base_change: "C,T"`, `directional_mapping: false`, and `--no-spliced-alignment --no-mixed --no-discordant -X 250`. Because `directional_mapping: false` searches both 3-letter conversion strands simultaneously, `hisat-3n` aligns both `sense` (`C -> T`) and `revcomp` (`G -> A`) bisulfite-mutated fragments in a single pass (replacing the 4 separate converted TopHat runs in legacy `MTLeeLab/RESA/resa_map`).
   3. **Post-BAM Mutant Sequence Reconstruction (`RESA-bisulfite` Only):** `fragment_span_counts.tsv.gz` provides parent-span depth across `Mut_64c` and `Mut_8h`; to train `ReporterNet` / `LegNet` directly on individual bisulfite-mutated sequences, reconstruct each read pair's quality-reconciled `C->U` (`sense`) or `G->A` (`revcomp`) haplotype from `results/yartseva2017_resa_bisulfite/bam/raw/{sample}.bam` (requiring sufficient 64-cell read support per mutant haplotype) and split CV folds strictly by **`gene_id` / `amplicon_id`**.
+
+---
+
+### 2.6 Zhu, Gao, Liu et al. 2026 (Chemically Modified mRNA 3' UTR Screen) — `zhu2026_chemmod_mrna`
+
+- **Verified Accession & Direct EBI ENA Download:**
+  - **Preprint & Authors' Pipeline:** *bioRxiv* DOI `10.64898/2026.12.15.774430` (`https://github.com/YumGao/MPRA-QuantFlow`).
+  - **INSDC Accession:** BioProject **`PRJNA1447740`** / SRA Study **`SRP715583`** (13 UMI-barcoded paired-end NovaSeq 6000 mRNA runs `SRR39473724`–`SRR39473736`: 1 IVT mRNA reference library `SRR39473736` + 12 cellular mRNA timecourse runs across `3h, 24h, 48h, 72h × 3 replicates`).
+  - **Bypass NCBI BioProject Lag via EBI ENA:** Because NCBI's BioProject portal lags on indexing `PRJNA1447740`, download the 26 `.fastq.gz` files directly from **EBI ENA** into `data/fastq/zhu2026_chemmod_mrna/` (when `fastq_1` and `fastq_2` are populated in `samples/zhu2026_chemmod_mrna.tsv`, `SnakeVerse` uses them directly and skips `fasterq-dump`):
+    ```bash
+    mkdir -p data/fastq/zhu2026_chemmod_mrna
+    curl -s "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1447740&result=read_run&fields=run_accession,fastq_ftp,fastq_md5&format=tsv" \
+      | awk -F'\t' 'NR>1 && $1 != "SRR39473737" {print $2}' \
+      | tr ';' '\n' | sed 's|^|https://|' \
+      | xargs -n 1 -P 4 wget -c -P data/fastq/zhu2026_chemmod_mrna/
+    ```
+  - **Why `SRR39473737` (`Plasmid DNA library input`) Is Excluded:** Empirical inspection of `SRR39473737` shows that plasmid DNA was amplified without the `AAGCAGTGGTATCAACGCAGAG` RT primer or 16-nt UMI and blunt-ligated in both orientations (`NGATCAATGTGTAATGATAG...` and `NGCCGTACGTACGCGGAACT...`). Mixing `SRR39473737` into a `umi_extraction` run would discard 100% of its reads, and `MPRA-QuantFlow` does not use plasmid counts for cellular mRNA decay fitting.
+- **Empirically Verified Read Geometry (All 13 mRNA Runs `SRR39473724`–`SRR39473736`):**
+  - **Read 1 (`150 nt`, sense `+`):** `54-nt` constant CDS + triple-stop leader (`ATGGACCGTCACCCTGCAGCCTGTGCTTCTGCTAGGATCAATGTGTAATGATAG`) followed by the 5' `96 nt` of the `120–140 nt` 3' UTR insert.
+  - **Read 2 (`150 nt`, antisense `-`):** `22-nt` RT primer (`AAGCAGTGGTATCAACGCAGAG`) + `16-nt` random UMI + `22-nt` constant 3' anchor (`GACGCCGTACGTACGCGGAACT`, sense revcomp `AGTTCCGCGTACGTACGGCGTC`) followed by the reverse-complement 3' `90 nt` of the `120–140 nt` 3' UTR insert (`~56 nt` central mate overlap for a `130-nt` insert).
+  - **Indel-Resilient Two-Stage Extraction in `runs/zhu2026_chemmod_mrna.yaml`:** `umi_tools extract` strips the 22-nt RT primer and extracts the 16-nt UMI on Read 2 (`^(?P<discard_1>[ACGTN]{22})(?P<umi_1>[ACGTN]{16})`), leaving the anchored 54-nt R1 leader and 22-nt R2 post-UMI anchor to `cutadapt` (`-g ^ATGGACCGTC... -G ^GACGCCGTAC... -e 0.15 --discard-untrimmed --pair-filter=any`) so 1–4 bp oligo synthesis indels inside the constant flanks never shift the 3' UTR boundary.
+- **Step 1 — Pre-Run Empirical Reference FASTA Construction (`data/references/zhu2026_chemmod_cdhit98.fa`) & Contig-Count Guardrail:**
+  1. Unlike Twist/Agilent oligo-pool MPRAs, this screen assays a **randomized/degenerate `120–140 nt` 3' UTR library** (~$8 \times 10^6$ molecules in the initial pool), so there is no fixed design FASTA — the reference FASTA must be constructed empirically before launching `SnakeVerse`.
+  2. **CRITICAL BAM `@SQ` Header Scale Guardrail (`<= ~500,000` contigs):** Never dump millions of 1-read/1-UMI sequencing-error singletons from `SRR39473736` into `reference.fasta` (multi-million `@SQ` headers bloat every `samtools sort` spill file and `pysam` merge dictionary for sequences that have 0–2 cellular counts and cannot be fitted anyway). Because `MPRA-QuantFlow`'s half-life filter (`pipeline/filter.py`) requires **`>= 24` total cellular UMI counts** across `3h/24h/48h/72h` (`rep >= 2` across `>= 3` timepoints for `acceptable`, or `rep == 3` across all `4` timepoints for `highquality`), at most a few hundred thousand 3' UTRs are quantifiable in cells:
+     - Strip the constant flanks + extract the 16-nt R2 UMI and overlap-merge `R1` + `revcomp(R2)` (`fastp --merge` / `pear` / `FLASH` / streaming Python overlap merger) on `SRR39473736` (`IVT_mRNA`) and the cellular libraries (or `SRR39473736` filtered by cellular presence), retaining exact `120–140 nt` `A/C/G/T` inserts.
+     - Filter to candidate `120–140 nt` sequences supported by sufficient read/UMI depth (e.g., present in `SRR39473736` IVT library AND/OR accumulating `>= 5–10` distinct UMIs across the cellular pool so pre-clustering input has no single-read error tail), then cluster at **98% sequence identity** with `cd-hit-est -c 0.98 -n 10 -M 0 -T 16` (or `mmseqs easy-linclust --min-seq-id 0.98 -c 0.95`) to write **`data/references/zhu2026_chemmod_cdhit98.fa`** (targeting **~100,000–500,000** 98%-identity reference centroids, strictly `< 1,000,000` contigs).
+- **Step 2 — Downstream Half-Life & Stability Computation (Matching `YumGao/MPRA-QuantFlow`):**
+  1. Filter `results/zhu2026_chemmod_mrna/counts/oligo_counts/construct_counts.tsv` across the 12 `Cell_*` columns using `MPRA-QuantFlow`'s quality presets (`highquality` = `sum >= 24`, `3/3` non-zero reps at all `4` timepoints; `acceptable` = `sum >= 24`, `>= 2/3` non-zero reps at `>= 3` timepoints).
+  2. Following `MPRA-QuantFlow` (`pipeline/normalize.py` + `pipeline/halflife.py`), normalize each cellular library to TPM/CPM across the reference set (`130 nt` nominal length), apply the authors' baseline bulk-pool decay factor $\text{TPM}_i(t) \cdot 0.5^{t / 10.0}$, and fit single-exponential decay $y_i(t) = y_{0,i} e^{-\alpha_i t}$ to obtain `alpha` ($\text{h}^{-1}$), relative `half_life` ($t_{1/2} = \ln(2)/\alpha_i$, hours), and $R^2$.
+  3. **ML Regression Target Advice:** Because hyper-stabilizing 3' UTRs with $\alpha_i \to 0^+$ produce right-skewed or unbounded $t_{1/2} = \ln(2)/\alpha_i$, use the **bounded, continuous log-stability rate** (e.g., $-\alpha_i$ or the OLS slope of $\log_2(\text{TPM}_i(t) + \epsilon)$ vs time, alongside `half_life_h` and `r_squared`) as `stability` for `ReporterNet` / `LegNet`, convert `T -> U` in `sequence` (`120–140 nt`), and record whether the sequence belongs to the `highquality` (`sum24-rep3-t4`) or `acceptable` (`sum24-rep2-t3`) tier.

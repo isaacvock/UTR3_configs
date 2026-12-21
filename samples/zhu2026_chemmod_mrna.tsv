@@ -1,0 +1,28 @@
+# Zhu, Gao, Liu et al. 2026 (bioRxiv DOI: 10.64898/2026.12.15.774430)
+# "A massively parallel screening platform for engineering stabilizing 3'UTRs in chemically modified mRNA"
+# BioProject: PRJNA1447740 / SRA Study: SRP715583 (13 UMI-barcoded NovaSeq 6000 PE150 mRNA runs:
+# 1 IVT mRNA reference library + 12 cellular mRNA decay libraries across 3h, 24h, 48h, 72h x 3 replicates).
+#
+# Pre-run setup (see README.md Section 2.6):
+# 1. Download `.fastq.gz` files directly from EBI ENA (`https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR394/...`)
+#    into `data/fastq/zhu2026_chemmod_mrna/` to bypass NCBI BioProject indexing lag on PRJNA1447740.
+#    When `fastq_1`/`fastq_2` are populated, SnakeVerse uses them directly and skips `fasterq-dump`.
+# 2. NOTE ON SRR39473737 (`Plasmid DNA library input`, SAMN61424990):
+#    Excluded from this run because plasmid PCR reads carry NO 16-nt UMI and NO `AAGCAGTGGTATCAACGCAGAG`
+#    RT primer (they are bidirectional blunt-ligated amplicons starting with `NGATCAATGTGTAATGATAG` or
+#    `CGCCGTACGTACGCGGAACT`) and are not used by `YumGao/MPRA-QuantFlow` for cellular half-life fitting.
+sample_id	unit_id	fastq_1	fastq_2	sra_id	sra_layout
+IVT_mRNA	run1	data/fastq/zhu2026_chemmod_mrna/SRR39473736_1.fastq.gz	data/fastq/zhu2026_chemmod_mrna/SRR39473736_2.fastq.gz	SRR39473736	paired
+Cell_3h_rep1	run1	data/fastq/zhu2026_chemmod_mrna/SRR39473731_1.fastq.gz	data/fastq/zhu2026_chemmod_mrna/SRR39473731_2.fastq.gz	SRR39473731	paired
+Cell_3h_rep2	run1	data/fastq/zhu2026_chemmod_mrna/SRR39473730_1.fastq.gz	data/fastq/zhu2026_chemmod_mrna/SRR39473730_2.fastq.gz	SRR39473730	paired
+Cell_3h_rep3	run1	data/fastq/zhu2026_chemmod_mrna/SRR39473729_1.fastq.gz	data/fastq/zhu2026_chemmod_mrna/SRR39473729_2.fastq.gz	SRR39473729	paired
+Cell_24h_rep1	run1	data/fastq/zhu2026_chemmod_mrna/SRR39473728_1.fastq.gz	data/fastq/zhu2026_chemmod_mrna/SRR39473728_2.fastq.gz	SRR39473728	paired
+Cell_24h_rep2	run1	data/fastq/zhu2026_chemmod_mrna/SRR39473727_1.fastq.gz	data/fastq/zhu2026_chemmod_mrna/SRR39473727_2.fastq.gz	SRR39473727	paired
+Cell_24h_rep3	run1	data/fastq/zhu2026_chemmod_mrna/SRR39473726_1.fastq.gz	data/fastq/zhu2026_chemmod_mrna/SRR39473726_2.fastq.gz	SRR39473726	paired
+Cell_48h_rep1	run1	data/fastq/zhu2026_chemmod_mrna/SRR39473725_1.fastq.gz	data/fastq/zhu2026_chemmod_mrna/SRR39473725_2.fastq.gz	SRR39473725	paired
+Cell_48h_rep2	run1	data/fastq/zhu2026_chemmod_mrna/SRR39473724_1.fastq.gz	data/fastq/zhu2026_chemmod_mrna/SRR39473724_2.fastq.gz	SRR39473724	paired
+Cell_48h_rep3	run1	data/fastq/zhu2026_chemmod_mrna/SRR39473735_1.fastq.gz	data/fastq/zhu2026_chemmod_mrna/SRR39473735_2.fastq.gz	SRR39473735	paired
+Cell_72h_rep1	run1	data/fastq/zhu2026_chemmod_mrna/SRR39473734_1.fastq.gz	data/fastq/zhu2026_chemmod_mrna/SRR39473734_2.fastq.gz	SRR39473734	paired
+Cell_72h_rep2	run1	data/fastq/zhu2026_chemmod_mrna/SRR39473733_1.fastq.gz	data/fastq/zhu2026_chemmod_mrna/SRR39473733_2.fastq.gz	SRR39473733	paired
+Cell_72h_rep3	run1	data/fastq/zhu2026_chemmod_mrna/SRR39473732_1.fastq.gz	data/fastq/zhu2026_chemmod_mrna/SRR39473732_2.fastq.gz	SRR39473732	paired
+# Plasmid_DNA_input	run1	data/fastq/zhu2026_chemmod_mrna/SRR39473737_1.fastq.gz	data/fastq/zhu2026_chemmod_mrna/SRR39473737_2.fastq.gz	SRR39473737	paired

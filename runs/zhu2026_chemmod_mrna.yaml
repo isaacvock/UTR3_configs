@@ -1,0 +1,136 @@
+# Zhu, Gao, Liu et al. 2026 (bioRxiv DOI: 10.64898/2026.12.15.774430)
+# "A massively parallel screening platform for engineering stabilizing 3'UTRs in chemically modified mRNA"
+# BioProject: PRJNA1447740 / SRA Study: SRP715583 (EBI ENA mirror; 13 UMI-barcoded PE150 mRNA runs).
+#
+# EMPIRICALLY VERIFIED READ GEOMETRY & PROTOCOL PHYSICS (see README.md Section 2.6):
+# 1. Read 1 (150 nt, sense `+` to 3' UTR):
+#      [54-nt constant CDS + triple-stop leader: ATGGACCGTCACCCTGCAGCCTGTGCTTCTGCTAGGATCAATGTGTAATGATAG]
+#      + [96-nt 5' portion of the 120-140 nt 3' UTR insert]
+# 2. Read 2 (150 nt, antisense `-` to 3' UTR):
+#      [22-nt RT primer: AAGCAGTGGTATCAACGCAGAG]
+#      + [16-nt random UMI]
+#      + [22-nt 3' constant anchor: GACGCCGTACGTACGCGGAACT]
+#      + [90-nt reverse-complement 3' portion of the 120-140 nt 3' UTR insert]
+# 3. Two-stage flank & UMI extraction (indel-resilient):
+#    - `umi_extraction` strips the 22-nt RT primer and extracts the 16-nt UMI from Read 2.
+#    - `cutadapt` strips the anchored 54-nt R1 5' leader (`-g ^ATGGACCGTC...`) and the anchored
+#      22-nt R2 5' anchor (`-G ^GACGCCGTAC...`) with gapped alignment (`error_rate: 0.15`,
+#      `--discard-untrimmed` + `--pair-filter=any`) so 1-4 bp synthesis indels inside the constant
+#      flanks never shift the 3' UTR boundary.
+# 4. De novo reference scale guardrail:
+#    - Build `data/references/zhu2026_chemmod_cdhit98.fa` (120-140 nt, 98% CD-HIT / MMseqs2 centroids)
+#      before running Snakemake, filtering out unmeasurable 1-UMI singletons so total reference
+#      contigs stay <= ~500,000 (preventing multi-million-@SQ BAM header bloat in samtools sort).
+schema_version: 2
+
+created_from:
+  recipe: oligo_amplicon
+  version: 1
+
+project:
+  name: transcriptml_3utr_mpras
+  run_name: zhu2026_chemmod_mrna
+
+assay: generic
+preprocessing:
+  input_stage: raw
+
+samples: config/samples/zhu2026_chemmod_mrna.tsv
+reference: config/references/zhu2026_chemmod_mrna_oligos.yaml
+results_dir: results/zhu2026_chemmod_mrna
+
+modules:
+  fastq_qc:
+    enabled: true
+
+  # Extracts the 16-nt UMI following the 22-nt RT primer on Read 2 into the QNAME (`_<UMI>`),
+  # leaving the 54-nt R1 leader and 22-nt R2 post-UMI anchor for indel-tolerant cutadapt trimming.
+  umi_extraction:
+    enabled: true
+    method: regex
+    read1:
+      pattern: ""
+      location: 5prime
+      role: biological
+    read2:
+      pattern: "^(?P<discard_1>[ACGTN]{22})(?P<umi_1>[ACGTN]{16})"
+      location: 5prime
+      role: biological
+
+  trimming:
+    enabled: true
+    tool: cutadapt
+    adapters:
+      mode: sequences
+      # Optional 3' read-through adapters (only encountered if an insert is < 96 nt)
+      read1: AGTTCCGCGTACGTACGGCGTC
+      read2: CTATCATTACACATTGATCCTAGCAGAAGCACAGGCTGCAGGGTGACGGTCCAT
+    params:
+      front_r1: "^ATGGACCGTCACCCTGCAGCCTGTGCTTCTGCTAGGATCAATGTGTAATGATAG"
+      front_r2: "^GACGCCGTACGTACGCGGAACT"
+      error_rate: 0.15
+      minimum_length: 60
+      times: 2
+    extra:
+      # In Cutadapt, `--pair-filter=any` discards a pair if *either* R1 or R2 is untrimmed
+      # (requiring BOTH the R1 54-nt leader and R2 22-nt post-UMI anchor to match).
+      trim: "--discard-untrimmed --pair-filter=any"
+
+  alignment:
+    enabled: true
+    tool: bowtie2
+    params:
+      align:
+        sensitivity: "--very-sensitive"
+        max_insert_size: 200
+        no_mixed: true
+        no_discordant: true
+
+  mark_duplicates:
+    enabled: false
+
+  bam_filter:
+    enabled: false
+
+  umi_deduplication:
+    enabled: false
+
+  bam_qc:
+    enabled: true
+
+  # Reference centroids are 98%-identity clusters (~130 nt); `max_edit_distance: 5` across
+  # R1 (96 nt) + R2 (90 nt) (~97.3% combined read identity) allows <=2% intra-cluster variants
+  # to map cleanly to their centroid while `directional` collapses 16-nt UMIs (Hamming <= 1).
+  oligo_counts:
+    enabled: true
+    mode: contig
+    strand_mode: forward
+    min_mapq: 10
+    max_edit_distance: 5
+    min_aligned_length: 70
+    min_fragment_length: 118
+    max_fragment_length: 142
+    umi:
+      enabled: true
+      method: directional
+      edit_distance: 1
+      qname_regex: "_(?P<umi>[ACGTN]+)$"
+      drop_n: true
+
+  coverage:
+    enabled: false
+    strand_mode: none
+
+  multiqc:
+    enabled: true
+
+resources:
+  sra_tools: {threads: 8, mem_mb: 16000, runtime_min: 360}
+  fastqc: {threads: 4, mem_mb: 8000, runtime_min: 240}
+  umi_tools_extract: {threads: 2, mem_mb: 8000, runtime_min: 480}
+  cutadapt: {threads: 8, mem_mb: 8000, runtime_min: 240}
+  bowtie2_index: {threads: 8, mem_mb: 32000, runtime_min: 180}
+  bowtie2: {threads: 16, mem_mb: 48000, runtime_min: 480}
+  samtools_qc: {threads: 4, mem_mb: 8000, runtime_min: 180}
+  oligo_counts: {threads: 2, mem_mb: 32000, runtime_min: 360}
+  multiqc: {threads: 2, mem_mb: 8000, runtime_min: 180}

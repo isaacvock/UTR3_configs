@@ -1,0 +1,21 @@
+# Zhu, Gao, Liu et al. 2026 (bioRxiv DOI: 10.64898/2026.12.15.774430)
+# BioProject: PRJNA1447740 / SRA Study: SRP715583 (EBI ENA mirror live).
+# Empirical 120-140 nt 98%-identity clustered reference FASTA built in pre-run setup
+# from `SRR39473736` (IVT mRNA library) & cellular mRNA reads; keep contig count
+# <= ~500,000 measurable sequences (filtering out 1-UMI sequencing-error singletons
+# before CD-HIT/MMseqs2 98% clustering) so BAM @SQ headers remain compact.
+# See README.md Section 2.6.
+reference:
+  name: zhu2026_chemmod_mrna_oligos
+  fasta: data/references/zhu2026_chemmod_cdhit98.fa
+  gtf: ""
+  chrom_sizes: ""
+  blacklist: ""
+  tss_bed: ""
+  indexes:
+    bowtie2: ""
+    star: ""
+    bwa_mem2: ""
+    hisat3n: ""
+  effective_genome_size:
+  macs3_genome_size:
